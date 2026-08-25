@@ -191,6 +191,38 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // 7. Zilmor Product Filter Tabs
+    const filterBtns = document.querySelectorAll('.filter-tab-btn');
+    const productCards = document.querySelectorAll('.zilmor-product-card');
+
+    if (filterBtns.length > 0 && productCards.length > 0) {
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active tab button
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                productCards.forEach(card => {
+                    const cardCat = card.getAttribute('data-category');
+                    if (filterValue === 'all' || cardCat === filterValue) {
+                        card.style.display = 'flex';
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(15px)';
+                        setTimeout(() => {
+                            card.style.transition = 'all 0.4s ease';
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 50);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    }
+
     // --- DYNAMIC MENU LOADING FROM API ---
     let menuData = {};
     let categoryImages = {};
@@ -519,5 +551,57 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (document.getElementById('events-flow-container')) {
         fetchDynamicEvents();
+    }
+
+    // ── 35 HANDCRAFTED CATEGORIES FILTER & LIVE SEARCH ──
+    const catFilterBtns = document.querySelectorAll('.cat-filter-btn');
+    const catCards = document.querySelectorAll('.handicraft-cat-card');
+    const catSearchInput = document.getElementById('cat-live-search');
+
+    function filterCategories() {
+        const activeBtn = document.querySelector('.cat-filter-btn.active');
+        const filterVal = activeBtn ? activeBtn.getAttribute('data-cat-filter') : 'all';
+        const searchQuery = catSearchInput ? catSearchInput.value.toLowerCase().trim() : '';
+
+        catCards.forEach(card => {
+            const cardCat = card.getAttribute('data-category');
+            const cardTitle = (card.getAttribute('data-title') || '').toLowerCase();
+            const cardDesc = (card.querySelector('.cat-card-desc') ? card.querySelector('.cat-card-desc').textContent : '').toLowerCase();
+
+            const matchesCategory = (filterVal === 'all' || cardCat === filterVal);
+            const matchesSearch = !searchQuery || cardTitle.includes(searchQuery) || cardDesc.includes(searchQuery);
+
+            if (matchesCategory && matchesSearch) {
+                card.style.display = 'flex';
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 10);
+            } else {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(15px)';
+                setTimeout(() => {
+                    if (card.style.opacity === '0') {
+                        card.style.display = 'none';
+                    }
+                }, 250);
+            }
+        });
+    }
+
+    if (catFilterBtns.length > 0) {
+        catFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                catFilterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                filterCategories();
+            });
+        });
+    }
+
+    if (catSearchInput) {
+        catSearchInput.addEventListener('input', () => {
+            filterCategories();
+        });
     }
 });

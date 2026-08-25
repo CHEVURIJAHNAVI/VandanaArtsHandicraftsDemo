@@ -3,18 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Menu | Bloom & Brreeze Cafe | Coffee, Pizza & Brunch Bangalore</title>
-    <meta name="description" content="Bloom & Brreeze Cafe (bloomandbrreezecafe) offers the best specialty coffee, artisan pizza, and brunch on Hennur-Bagalur Main Road, Bangalore.">
-    <meta name="keywords" content="Bloom & Brreeze Cafe, bloomandbrreezecafe, Bloom Breeze Cafe, best cafe Hennur Bagalur, specialty coffee Bangalore, aesthetic cafe Bangalore, Bloom and Breeze, Cafe in Bangalore, Best cafe in Bangalore">
+    <title>Handcrafted Collection &amp; Catalogue | Vandana Arts &amp; Handicrafts</title>
+    <meta name="description" content="Explore handcrafted arts, artisanal temple jewellery, and heritage items from Vandana Arts and Handicrafts. Available for retail and bulk wholesale with worldwide shipping.">
+    <meta name="keywords" content="Vandana Arts and Handicrafts, Wholesale Handicrafts, Artisan Jewellery, Kerala Heirlooms, Worldwide Handcrafted Export">
     
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://bloomandbrreezecafe.com/menu.html">
-    <meta property="og:title" content="Our Menu | Bloom & Brreeze Café | Specialty Coffee & Artisan Eats">
-    <meta property="og:description" content="From specialty coffee to artisan pizzas, discover the full range of flavors at Bloom & Brreeze (Bloom and Breeze) Bangalore.">
-    <meta property="og:image" content="images/cheescake.jpg">
+    <meta property="og:url" content="https://vandanaartshandicrafts.com/menu.html">
+    <meta property="og:title" content="Handcrafted Collection | Vandana Arts &amp; Handicrafts">
+    <meta property="og:description" content="Explore handcrafted arts and jewellery from Vandana Arts and Handicrafts with Worldwide Delivery.">
+    <meta property="og:image" content="images/logo.png">
+    
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
@@ -273,60 +281,50 @@
         /* ── 375px — iPhone SE ── */
         @media (max-width: 375px) {
             .container.section-padding { padding-top: 85px !important; }
-            #view-title { font-size: clamp(1.2rem, 9vw, 1.5rem) !important; }
-            .item-name  { font-size: 0.85rem; }
-            .item-price { font-size: 0.95rem; }
-            .item-desc  { font-size: 0.78rem; }
-            .menu-item  { padding: 13px 14px; }
-            .back-to-cats { font-size: 0.72rem; padding: 8px 12px; }
+            margin-left: 20px;
         }
-        /* Search Bar Styles */
+
+        /* Search input styling */
         .menu-search-container {
-            margin-bottom: 40px;
             position: relative;
-            max-width: 500px;
+            max-width: 480px;
+            margin-top: 30px;
         }
 
         .menu-search-input {
             width: 100%;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 15px 25px 15px 50px;
+            padding: 14px 20px 14px 48px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
             border-radius: 50px;
-            color: var(--text-main);
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
             font-family: var(--font-body);
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
         }
 
         .menu-search-input:focus {
-            outline: none;
             border-color: var(--text-accent);
-            background: rgba(255, 255, 255, 0.06);
-            box-shadow: 0 0 20px rgba(218, 165, 32, 0.1);
+            background: rgba(255,255,255,0.07);
+            box-shadow: 0 0 20px rgba(197, 155, 39, 0.2);
         }
 
         .search-icon {
             position: absolute;
-            left: 20px;
+            left: 18px;
             top: 50%;
             transform: translateY(-50%);
             color: var(--text-muted);
-            font-size: 1rem;
-            pointer-events: none;
+            font-size: 0.95rem;
         }
 
         #search-results-view {
             display: none;
-            margin-top: 30px;
         }
 
-        .no-results {
-            text-align: center;
-            color: var(--text-muted);
-            padding: 50px 0;
-            font-size: 1.1rem;
+        #menu-view {
+            display: none;
         }
 
         @media (max-width: 768px) {
@@ -337,57 +335,84 @@
     </style>
 </head>
 <body class="dark-theme">
+    <!-- Announcement Bar Marquee -->
+    <div class="announcement-bar">
+        <div class="announcement-marquee">
+            <div class="announcement-item"><i class="fa-solid fa-plane-departure"></i> WORLDWIDE EXPRESS DELIVERY AVAILABLE • SHIPPING TO 150+ COUNTRIES</div>
+            <div class="announcement-item"><i class="fa-solid fa-boxes-stacked"></i> WHOLESALE &amp; RETAIL • SINGLE PIECES &amp; BULK ORDERS WELCOME</div>
+            <div class="announcement-item"><i class="fa-brands fa-whatsapp"></i> INSTANT WHATSAPP ORDERS: +91 70147 99060 / +91 63670 39681</div>
+            <div class="announcement-item"><i class="fa-solid fa-gem"></i> 100% AUTHENTIC HANDCRAFTED HERITAGE ARTS &amp; DESIGNER JEWELLERY</div>
+        </div>
+    </div>
 
     <!-- ===== NAVBAR ===== -->
     <nav id="navbar" class="scrolled">
         <div class="nav-container">
+            <!-- Left: Unified Brand Identity Logo -->
             <a href="index.html" class="logo">
-                <img src="images/logo.jpg" alt="Bloom & Brreeze Logo" class="nav-logo-img">
-                <div class="logo-text-stack">
-                    <span class="logo-main">Bloom &amp; Brreeze</span>
-                    <span class="logo-sub">Cafe</span>
+                <div class="nav-logo-badge">
+                    <img src="images/logo.png" alt="Vandana Arts &amp; Handicrafts Logo">
                 </div>
+                <span class="logo-main">VANDANA ARTS &amp; HANDICRAFTS</span>
             </a>
-            <div style="display: flex; align-items: center; gap: 30px; margin-left: auto;">
-                <ul class="nav-links" style="margin-left: 0;">
+
+            <!-- Center/Right: Navigation Links & WhatsApp CTA -->
+            <div class="nav-right-group">
+                <ul class="nav-links">
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="menu.html" class="active">Menu</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="index.html#categories">Categories</a></li>
+                    <li><a href="index.html#top-picks">Collection</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="index.html#lookbook">Lookbook</a></li>
+                    <li><a href="index.html#reviews">Reviews</a></li>
+                    <li><a href="contact.html">Contact &amp; Orders</a></li>
                 </ul>
-                <a href="https://wa.me/919743529696?text=Hello%20I%20would%20like%20to%20book%20a%20table" 
-                   class="btn btn-primary nav-cta-btn" 
+                <a href="https://wa.me/917014799060?text=Hi%20Vandana%20Arts%20and%20Handicrafts!%20I%20would%20like%20to%20place%20an%20order%20(Retail%20/%20Bulk%20Wholesale)." 
+                   class="btn-nav-whatsapp" 
                    target="_blank" 
-                   style="padding: 10px 22px; font-size: 0.75rem; border-radius: 50px; white-space: nowrap; transition: transform 0.3s; color: #000 !important;">
-                   Book a Table
+                   rel="noopener noreferrer">
+                   <i class="fa-brands fa-whatsapp"></i> <span>Order on WhatsApp</span>
                 </a>
             </div>
-            <div class="mobile-menu-btn" style="margin-left: 20px;"><i class="fa-solid fa-bars"></i></div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <div class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></div>
         </div>
     </nav>
 
     <!-- Mobile Sidebar -->
     <div class="mobile-sidebar">
         <div class="sidebar-close-btn"><i class="fa-solid fa-times"></i></div>
+        <div style="text-align: center; margin-bottom: 25px; padding: 0 20px;">
+            <div style="width: 65px; height: 65px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--zilmor-gold); background: #ffffff; margin: 0 auto 12px auto; padding: 2px;">
+                <img src="images/logo.png" alt="Vandana Arts Logo" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <h3 style="font-family: 'Playfair Display', serif; color: var(--zilmor-gold-light); letter-spacing: 1.5px; font-size: 1.05rem; text-transform: uppercase;">VANDANA ARTS &amp; HANDICRAFTS</h3>
+            <p style="font-size: 0.72rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;">Authentic Handicrafts &bull; Worldwide Delivery</p>
+        </div>
         <ul class="sidebar-links">
             <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="menu.html">Menu</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="index.html#categories">Shop Categories</a></li>
+            <li><a href="index.html#top-picks">All Collections</a></li>
+            <li><a href="about.html">Our Story &amp; Craft</a></li>
+            <li><a href="index.html#lookbook">Design Lookbook</a></li>
+            <li><a href="index.html#reviews">Customer Reviews</a></li>
+            <li><a href="contact.html">Bulk Orders &amp; Contact</a></li>
         </ul>
-        <div class="sidebar-footer" style="margin-top: auto; padding: 40px 20px; width: 100%; text-align: center;">
-            <a href="https://wa.me/919743529696?text=Hello%20I%20would%20like%20to%20book%20a%20table" 
-               class="btn btn-primary" 
+        <div class="sidebar-footer" style="margin-top: auto; padding: 25px 20px; width: 100%; text-align: center;">
+            <a href="https://wa.me/917014799060?text=Hi%20Vandana%20Arts%20and%20Handicrafts!%20I%20would%20like%20to%20place%20an%20order." 
+               class="btn-nav-whatsapp" 
                target="_blank" 
-               style="padding: 15px 30px; font-size: 0.9rem; border-radius: 50px; display: inline-block; width: 100%; max-width: 280px; color: #000 !important; margin-bottom: 30px;">
-               Book a Table
+               style="padding: 12px 24px; font-size: 0.82rem; border-radius: 50px; display: inline-flex; width: 100%; max-width: 260px; justify-content: center; margin-bottom: 20px;">
+               <i class="fa-brands fa-whatsapp" style="font-size: 1rem;"></i> Order on WhatsApp
             </a>
-            <div class="sidebar-socials" style="display: flex; justify-content: center; gap: 25px; font-size: 1.5rem; margin-bottom: 25px;">
-                <a href="https://www.instagram.com/bloomandbrreeze" target="_blank" style="color: #fff; opacity: 0.7;"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://wa.me/919743529696" target="_blank" style="color: #fff; opacity: 0.7;"><i class="fa-brands fa-whatsapp"></i></a>
-                <a href="tel:+919743529696" style="color: #fff; opacity: 0.7;"><i class="fa-solid fa-phone"></i></a>
+            <div class="sidebar-socials" style="display: flex; justify-content: center; gap: 20px; font-size: 1.3rem; margin-bottom: 15px;">
+                <a href="https://www.instagram.com/vandanaartshandicrafts?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw==" target="_blank" style="color: #fff; opacity: 0.8;"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://wa.me/917014799060" target="_blank" style="color: #fff; opacity: 0.8;"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="tel:+917014799060" style="color: #fff; opacity: 0.8;" title="+91 70147 99060"><i class="fa-solid fa-phone"></i></a>
+                <a href="tel:+916367039681" style="color: #fff; opacity: 0.8;" title="+91 63670 39681"><i class="fa-solid fa-mobile-screen"></i></a>
             </div>
-            <p style="font-size: 0.75rem; color: rgba(255,255,255,0.4); letter-spacing: 1px; text-transform: uppercase;">Developed by <a href="https://www.instagram.com/__siva_006/" target="_blank" style="color: var(--text-accent); text-decoration: none; font-weight: 600;">siva</a></p>
+            <p style="font-size: 0.7rem; color: rgba(255,255,255,0.45); letter-spacing: 1px; text-transform: uppercase;">Worldwide Delivery &bull; +91 70147 99060 / +91 63670 39681</p>
         </div>
     </div>
 
@@ -396,13 +421,13 @@
 
         <!-- Category header (hidden when inside a category view) -->
         <div id="menu-main-header" style="margin-bottom: 50px;">
-            <h1 class="section-title">The Menu at Bloom & Brreeze Café</h1>
-            <p class="section-subtitle" style="margin-inline: 0; text-align: left;">Hand-selected flavors and specialty brews, crafted for pure indulgence in Bangalore.</p>
+            <h1 class="section-title">Handcrafted Arts &amp; Heirlooms Catalogue</h1>
+            <p class="section-subtitle" style="margin-inline: 0; text-align: left;">Explore our curated selection of authentic Indian wedding accessories, pooja items, and artisan handicrafts.</p>
             
             <!-- Search Bar -->
             <div class="menu-search-container reveal reveal-up">
                 <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                <input type="text" id="menu-search" class="menu-search-input" placeholder="Search for coffee, pizza, desserts...">
+                <input type="text" id="menu-search" class="menu-search-input" placeholder="Search from 35+ categories (e.g. Nariyal, Kalira, Potli)...">
             </div>
         </div>
 
@@ -435,61 +460,70 @@
 
     </div>
 
-    <!-- ===== FOOTER ===== -->
+    <!-- Luxury Store Footer -->
     <footer>
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="index.html" class="footer-logo">
-                        <img src="images/logo.jpg" alt="Bloom and Brreeze Official Logo" class="footer-logo-img">
-                        <span class="logo-main">Bloom &amp; Brreeze</span>
+                    <a href="index.html" class="footer-logo" style="text-decoration: none;">
+                        <div style="width: 48px; height: 48px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--zilmor-gold); background: #ffffff; display: inline-flex; align-items: center; justify-content: center; margin-right: 12px; padding: 2px;">
+                            <img src="images/logo.png" alt="Vandana Arts and Handicrafts" style="width: 100%; height: 100%; object-fit: contain;">
+                        </div>
+                        <span class="logo-main" style="font-family: 'Playfair Display', serif; letter-spacing: 1.5px;">VANDANA ARTS &amp; HANDICRAFTS</span>
                     </a>
-                    <p class="footer-about">Crafting moments of peace and culinary excellence in the heart of Bangalore. Join us for a journey of flavors.</p>
+                    <p class="footer-about">
+                        Vandana Arts and Handicrafts is a premier wholesale and retail house for authentic handcrafted arts, heritage handicrafts, and designer creations. Proudly fulfilling individual bespoke orders and container-scale wholesale consignments worldwide.
+                    </p>
                 </div>
                 <div>
                     <h4 class="footer-heading">Quick Links</h4>
                     <ul class="footer-links">
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">Our Story</a></li>
-                        <li><a href="menu.html">The Menu</a></li>
-                        <li><a href="contact.html">Visit Us</a></li>
+                        <li><a href="index.html#categories">Shop Categories</a></li>
+                        <li><a href="index.html#top-picks">All Collections</a></li>
+                        <li><a href="about.html">Our Craft &amp; Story</a></li>
+                        <li><a href="contact.html">Bulk Wholesale &amp; Orders</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="footer-heading">Menu Highlights</h4>
+                    <h4 class="footer-heading">Artisan Edits</h4>
                     <div class="footer-tags">
-                        <a href="menu.html" class="footer-tag">Specialty Coffee</a>
-                        <a href="menu.html" class="footer-tag">Pasta Kitchen</a>
-                        <a href="menu.html" class="footer-tag">Artisan Pizza</a>
-                        <a href="menu.html" class="footer-tag">All Day Brunch</a>
-                        <a href="menu.html" class="footer-tag">Desserts</a>
+                        <a href="index.html#top-picks" class="footer-tag">Kerala Elakkathali</a>
+                        <a href="index.html#top-picks" class="footer-tag">Handcrafted Arts</a>
+                        <a href="index.html#top-picks" class="footer-tag">Moissanite Kemp</a>
+                        <a href="index.html#top-picks" class="footer-tag">Navaratna Bangles</a>
+                        <a href="index.html#top-picks" class="footer-tag">Bulk Gifting</a>
+                        <a href="index.html#top-picks" class="footer-tag">Temple Heirlooms</a>
                     </div>
                 </div>
                 <div>
-                    <h4 class="footer-heading">Get in Touch</h4>
+                    <h4 class="footer-heading">Direct Desk &amp; Orders</h4>
                     <ul class="footer-links">
-                        <li><i class="fa-solid fa-location-dot" style="margin-right:10px;color:var(--text-accent);"></i>Hennur-Bagalur Main Road</li>
-                        <li><i class="fa-solid fa-phone" style="margin-right:10px;color:var(--text-accent);"></i>+91 97435 29696</li>
-                        <li><i class="fa-brands fa-instagram" style="margin-right:10px;color:var(--text-accent);"></i>@bloomandbrreeze</li>
+                        <li><a href="https://wa.me/917014799060" target="_blank" style="color: inherit; text-decoration: none;"><i class="fa-brands fa-whatsapp" style="margin-right: 10px; color: var(--zilmor-gold);"></i> WhatsApp: +91 70147 99060</a></li>
+                        <li><a href="tel:+916367039681" style="color: inherit; text-decoration: none;"><i class="fa-solid fa-phone" style="margin-right: 10px; color: var(--zilmor-gold);"></i> Alt: +91 63670 39681</a></li>
+                        <li><a href="https://www.instagram.com/vandanaartshandicrafts?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" style="color: inherit; text-decoration: none;"><i class="fa-brands fa-instagram" style="margin-right: 10px; color: var(--zilmor-gold);"></i> @vandanaartshandicrafts</a></li>
+                        <li><i class="fa-solid fa-plane-departure" style="margin-right: 10px; color: var(--zilmor-gold);"></i> Worldwide Global Delivery</li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Bloom &amp; Brreeze Café. All Rights Reserved. | Developed by <a href="https://www.instagram.com/__siva_006/" target="_blank" style="color: var(--text-accent); text-decoration: none; font-weight: 500;">siva</a></p>
-                <div style="display:flex;gap:20px;">
-                    <a href="#" style="color:#666;text-decoration:none;">Privacy Policy</a>
-                    <a href="#" style="color:#666;text-decoration:none;">Terms of Service</a>
+                <p>&copy; 2026 Vandana Arts and Handicrafts. All Rights Reserved. &bull; Wholesale &amp; Retail Handcrafted Arts Worldwide.</p>
+                <div style="display: flex; gap: 20px;">
+                    <a href="contact.html" style="color: #777; text-decoration: none;">Bulk Orders</a>
+                    <a href="#" style="color: #777; text-decoration: none;">Privacy Policy</a>
+                    <a href="#" style="color: #777; text-decoration: none;">Worldwide Shipping</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/919743529696" style="text-decoration:none" class="fab-whatsapp" target="_blank" rel="noopener noreferrer">
+    <!-- Floating WhatsApp Instant Order Button -->
+    <a href="https://wa.me/917014799060?text=Hi%20Vandana%20Arts%20and%20Handicrafts!%20I%20have%20an%20inquiry%20regarding%20retail%20/%20bulk%20wholesale%20orders." style="text-decoration: none" class="fab-whatsapp" target="_blank"
+        rel="noopener noreferrer" title="Chat on WhatsApp (+91 70147 99060)">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-    <!-- Lenis: premium inertia smooth scroll -->
+    <!-- Lenis: Inertia Smooth Scroll -->
     <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
     <script src="script.js"></script>
 </body>
